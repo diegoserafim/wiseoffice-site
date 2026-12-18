@@ -135,8 +135,14 @@ export default function Home() {
                 className="h-12 w-auto max-w-[200px] object-contain opacity-90"
               />
             </div>
-            <div className="flex items-center justify-center rounded-2xl bg-background px-6 py-4 text-sm font-semibold text-muted">
-              Mais clientes em breve
+            <div className="flex items-center justify-center rounded-2xl bg-background px-6 py-4">
+              <Image
+                src="/logo-mariana-tozoni.svg"
+                alt="Mariana Tozoni Advocacia"
+                width={180}
+                height={40}
+                className="h-12 w-auto max-w-[200px] object-contain opacity-90"
+              />
             </div>
             <div className="flex items-center justify-center rounded-2xl bg-background px-6 py-4 text-sm font-semibold text-muted">
               Torne-se parceiro

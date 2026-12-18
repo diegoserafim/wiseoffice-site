@@ -4,6 +4,7 @@ import Link from "next/link";
 const navLinks = [
   { href: "/produto", label: "Produto" },
   { href: "/precos", label: "Preços" },
+  { href: "/insights", label: "Insights" },
   { href: "/sobre", label: "Sobre" },
   { href: "/faq", label: "FAQ" },
   { href: "/contato", label: "Contacto" },
@@ -48,7 +49,7 @@ export function Navbar() {
         </div>
       </div>
       <div className="border-t border-white/10 bg-dark md:hidden">
-        <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-3 text-sm font-medium text-light">
+        <nav className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-6 py-3 text-sm font-medium text-light">
           {navLinks.map((link) => (
             <Link
               key={link.href}

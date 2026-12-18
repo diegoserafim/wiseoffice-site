@@ -1,18 +1,22 @@
 const sections = [
   {
-    title: "1. Controlador e contato",
+    title: "1. Responsável pelo tratamento e contacto",
     content:
-      "Controlador: WISE OFFICE, LDA Contato de privacidade: info@wiseoffice.biz Endereço: Rua Diogo Dias 96, 2870-272 - Montijo, Portugal",
+      "Responsável pelo tratamento: WISE OFFICE, LDA. Contacto de privacidade: info@wiseoffice.biz. Endereço: Rua Diogo Dias 96, 2870-272 - Montijo, Portugal.",
   },
   {
     title: "2. Dados que podemos tratar",
-    content: "Dependendo do uso da plataforma, podemos tratar:",
+    content:
+      "Dependendo da utilização do website, sistema web, aplicações móveis, módulos, serviços e integrações contratados ou ativados, podemos tratar:",
     bullets: [
-      "Dados de identificação e contato.",
-      "Dados de conta e autenticação.",
-      "Dados operacionais inseridos por você no sistema.",
-      "Logs técnicos e dados de segurança.",
-      "Dados de integrações autorizadas por você (incluindo Google Calendar, quando ativado).",
+      "Dados de identificação e contacto do utilizador.",
+      "Dados de acesso, conta e autenticação.",
+      "Dados de clientes registados na plataforma.",
+      "Documentos, ficheiros, imagens e anexos submetidos ou geridos pelo utilizador.",
+      "Dados financeiros, de faturação, cobrança e pagamento, quando aplicável.",
+      "Histórico de serviços, tarefas, propostas, contratos, atendimentos, mensagens e comunicações.",
+      "Dados técnicos do dispositivo, navegador, sistema operativo, endereço IP, identificadores técnicos, logs de acesso, dados de segurança e desempenho.",
+      "Dados de integrações autorizadas pelo utilizador ou pelo cliente, incluindo Google Calendar, quando ativado.",
     ],
   },
   {
@@ -23,6 +27,7 @@ const sections = [
       "Suporte, segurança, auditoria e prevenção de fraude.",
       "Cumprimento de obrigações legais.",
       "Melhorias de produto e estabilidade da plataforma.",
+      "Execução das funcionalidades, módulos e integrações contratados ou utilizados pelo cliente.",
     ],
   },
   {
@@ -31,70 +36,91 @@ const sections = [
     bullets: [
       "Execução de contrato.",
       "Cumprimento de obrigação legal.",
-      "Interesse legítimo (segurança, prevenção a abuso e operação).",
+      "Interesse legítimo, nomeadamente para segurança, prevenção de abuso, suporte e operação.",
       "Consentimento, quando aplicável.",
     ],
   },
   {
-    title: "5. Compartilhamento",
-    content: "Não vendemos dados pessoais. Podemos compartilhar dados com:",
+    title: "5. Partilha com terceiros e integrações",
+    content:
+      "Não vendemos dados pessoais. Podemos partilhar dados com prestadores e parceiros tecnológicos apenas na medida necessária para executar as funcionalidades contratadas, ativadas ou utilizadas pelo cliente.",
     bullets: [
-      "Prestadores de infraestrutura e tecnologia.",
-      "Parceiros de integração ativados por você.",
+      "AWS, para infraestrutura, armazenamento, alojamento, segurança e processamento técnico.",
+      "Google Calendar, Google Drive, Dropbox, Google Vision OCR e Google Translate, quando as respetivas funcionalidades forem utilizadas.",
+      "Stripe, para funcionalidades de pagamento, cobrança, subscrição ou faturação, quando aplicável.",
+      "Twilio/WhatsApp, para comunicações operacionais, notificações ou atendimentos, quando utilizado.",
+      "Autentique e KeyInvoice, para assinatura, documentação, faturação ou processos relacionados, quando aplicável.",
+      "Serviços de e-mail/transacionais, para envio de mensagens operacionais, notificações, convites, alertas e comunicações da conta.",
       "Autoridades públicas, quando exigido por lei.",
     ],
   },
   {
-    title: "6. Retenção",
+    title: "6. Aplicações Móveis",
     content:
-      "Mantemos dados apenas pelo tempo necessário para cumprir as finalidades desta Política, obrigações legais e defesa de direitos.",
+      "As aplicações móveis WiseOffice para iOS e Android podem solicitar permissões do dispositivo para disponibilizar funcionalidades específicas. Nenhuma permissão será utilizada para finalidade diferente das descritas nesta Política.",
+    bullets: [
+      "Câmara: para captura de documentos, anexos, leitura de imagens e funcionalidades relacionadas com OCR.",
+      "Galeria, Fotos ou Arquivos: para seleção e envio de documentos, ficheiros ou imagens pelo utilizador.",
+      "Notificações push: para avisos relacionados com conta, tarefas, atendimentos, mensagens, cobranças, lembretes e outras comunicações operacionais.",
+      "Armazenamento local/cache: apenas para funcionamento técnico, autenticação, desempenho, segurança e melhoria da experiência do utilizador.",
+    ],
   },
   {
-    title: "7. Segurança",
+    title: "7. Retenção",
+    content:
+      "Mantemos dados apenas pelo tempo necessário para cumprir as finalidades desta Política, as obrigações legais aplicáveis, a execução dos serviços contratados e a defesa de direitos.",
+  },
+  {
+    title: "8. Segurança",
     content:
       "Adotamos medidas técnicas e organizacionais para proteção contra acesso não autorizado, perda, alteração e uso indevido.",
   },
   {
-    title: "8. Seus direitos",
-    content: "Você pode solicitar, conforme lei aplicável:",
+    title: "9. Direitos dos titulares dos dados",
+    content:
+      "Nos termos do RGPD e da legislação aplicável, o titular dos dados pode solicitar:",
     bullets: [
-      "Acesso aos dados.",
-      "Correção de dados.",
-      "Eliminação, oposição ou limitação.",
-      "Portabilidade, quando aplicável.",
-      "Solicitações: info@wiseoffice.biz",
+      "Acesso aos seus dados pessoais.",
+      "Retificação de dados incompletos, incorretos ou desatualizados.",
+      "Apagamento dos dados, quando aplicável.",
+      "Limitação do tratamento.",
+      "Oposição ao tratamento, quando aplicável.",
+      "Portabilidade dos dados, quando aplicável.",
+      "Retirada de consentimento, quando o tratamento se basear em consentimento.",
+      "Apresentação de reclamação junto da autoridade de controlo competente.",
+      "Pedidos relacionados com privacidade: info@wiseoffice.biz.",
     ],
   },
   {
-    title: "9. Cookies e dados técnicos",
+    title: "10. Cookies e dados técnicos",
     content:
       "Podemos utilizar cookies e tecnologias similares para autenticação, segurança, preferências e análise de desempenho.",
   },
   {
-    title: "10. Seção específica: Privacidade na Integração Google Calendar",
-    content: "Se você conectar o Google Calendar:",
+    title: "11. Secção específica: Privacidade na Integração Google Calendar",
+    content: "Se o utilizador ou cliente ligar o Google Calendar:",
     bullets: [
       "O WiseOffice trata apenas os dados necessários para listar calendários e gerir eventos vinculados à sua operação.",
       "Tokens de acesso/renovação são usados para manter a integração ativa e segura.",
-      "Você pode desconectar a integração a qualquer momento no WiseOffice e/ou no Google.",
+      "A integração pode ser desligada a qualquer momento no WiseOffice e/ou no Google.",
       "Após revogação, o WiseOffice deixa de executar ações no Google Calendar em seu nome.",
       "O uso de dados recebidos de APIs Google segue a Google API Services User Data Policy, incluindo o princípio de uso limitado para as finalidades declaradas.",
     ],
   },
   {
-    title: "11. Transferências internacionais",
+    title: "12. Transferências internacionais",
     content:
-      "Quando houver transferência internacional de dados, adotaremos mecanismos adequados conforme a legislação aplicável.",
+      "Quando haja transferência internacional de dados, adotaremos mecanismos adequados conforme a legislação aplicável.",
   },
   {
-    title: "12. Alterações desta Política",
+    title: "13. Alterações desta Política",
     content:
       "Podemos atualizar esta Política periodicamente. A versão vigente ficará publicada no site.",
   },
   {
-    title: "13. Contato e reclamações",
+    title: "14. Contacto e reclamações",
     content:
-      "Dúvidas sobre privacidade: info@wiseoffice.biz Você também pode contatar a autoridade de proteção de dados competente.",
+      "Dúvidas sobre privacidade e pedidos de exercício de direitos podem ser enviados para info@wiseoffice.biz. Também pode contactar a autoridade de controlo competente em matéria de proteção de dados.",
   },
 ];
 
@@ -109,7 +135,10 @@ export default function PrivacidadePage() {
           Política de Privacidade do WiseOffice
         </h1>
         <p className="mt-4 text-lg text-muted">
-          Esta Política explica como tratamos dados pessoais no WiseOffice.
+          Esta Política de Privacidade aplica-se ao website do WiseOffice, ao
+          sistema web, às aplicações móveis para iOS e Android e a todos os
+          serviços, módulos e integrações disponibilizados pela plataforma
+          WiseOffice.
         </p>
 
         <div className="mt-10 space-y-6">
@@ -135,7 +164,7 @@ export default function PrivacidadePage() {
           ))}
         </div>
         <p className="mt-8 text-xs text-muted">
-          Última atualização: 16 de março de 2026.
+          Última atualização: 2 de julho de 2026.
         </p>
       </section>
     </div>

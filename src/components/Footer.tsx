@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-dark">
@@ -43,9 +45,12 @@ export function Footer() {
         <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-light md:flex-row md:items-center md:justify-between">
           <p>© 2026 WiseOffice. Todos os direitos reservados.</p>
           <div className="flex gap-4">
-            <a href="/academy" className="transition hover:text-light">
+            <Link href="/academy" className="transition hover:text-light">
               WiseOffice Academy
-            </a>
+            </Link>
+            <Link href="/insights" className="transition hover:text-light">
+              Insights
+            </Link>
             <a
               href="https://docs.wiseoffice.biz/central-de-ajuda"
               target="_blank"
@@ -54,15 +59,18 @@ export function Footer() {
             >
               Central de Ajuda
             </a>
-            <a href="/faq" className="transition hover:text-light">
+            <Link href="/faq" className="transition hover:text-light">
               FAQ
-            </a>
-            <a href="/privacidade" className="transition hover:text-light">
+            </Link>
+            <Link href="/privacidade" className="transition hover:text-light">
               Privacidade
-            </a>
-            <a href="/termos" className="transition hover:text-light">
+            </Link>
+            <Link href="/eliminar-conta" className="transition hover:text-light">
+              Eliminar conta
+            </Link>
+            <Link href="/termos" className="transition hover:text-light">
               Termos
-            </a>
+            </Link>
           </div>
         </div>
       </div>

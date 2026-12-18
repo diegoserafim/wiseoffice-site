@@ -11,7 +11,13 @@ const plans = [
       { label: "5 GB de armazenamento na nuvem", included: true },
       { label: "30 OCRs/digitalizações por mês", included: true },
       { label: "60.000 caracteres de tradução por mês", included: true },
-      { label: "WhatsApp", included: false },
+      { label: "Integração com WhatsApp no sistema", included: false },
+      { label: "Suporte via WhatsApp", included: false },
+      {
+        label:
+          "Stripe Connect (automatize cobrança e faturação com seus clientes)",
+        included: false,
+      },
     ],
   },
   {
@@ -26,22 +32,41 @@ const plans = [
       { label: "10 GB de armazenamento na nuvem", included: true },
       { label: "50 OCRs/digitalizações por mês", included: true },
       { label: "120.000 caracteres de tradução por mês", included: true },
-      { label: "WhatsApp", included: false },
+      { label: "Integração com WhatsApp no sistema", included: true },
+      { label: "Suporte via WhatsApp", included: true },
+      {
+        label:
+          "Stripe Connect (automatize cobrança e faturação com seus clientes)",
+        included: false,
+      },
     ],
   },
   {
-    name: "WiseOffice Signature",
+    name: "WiseOffice Premium",
     price: "49.90€/mês",
     description: "Para equipas com necessidades avançadas e suporte dedicado.",
-    ctaLabel: "Disponível em breve",
-    ctaHref: "",
-    ctaDisabled: true,
+    ctaLabel: "Contratar agora",
+    ctaHref: "https://app.wiseoffice.biz/criar-conta",
+    ctaDisabled: false,
     features: [
-      { label: "8 utilizadores", included: true },
+      { label: "10 utilizadores", included: true },
       { label: "20 GB de armazenamento na nuvem", included: true },
-      { label: "80 OCRs/digitalizações por mês", included: true },
-      { label: "200.000 caracteres de tradução por mês", included: true },
-      { label: "WhatsApp", included: true },
+      { label: "100 OCRs/digitalizações por mês", included: true },
+      {
+        label: "120.000 caracteres traduzidos/mês (Google Translate)",
+        included: true,
+      },
+      {
+        label: "100 páginas para extração automática de texto/mês",
+        included: true,
+      },
+      { label: "Integração com WhatsApp no sistema", included: true },
+      { label: "Suporte via WhatsApp", included: true },
+      {
+        label:
+          "Stripe Connect (automatize cobrança e faturação com seus clientes)",
+        included: true,
+      },
     ],
   },
 ];
