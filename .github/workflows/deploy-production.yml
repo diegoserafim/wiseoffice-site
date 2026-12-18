@@ -1,0 +1,179 @@
+name: Deploy production
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Exact reviewed 40-character commit SHA to deploy"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: deploy-wiseoffice-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build and deploy production
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    timeout-minutes: 15
+
+    env:
+      NEXT_PUBLIC_SITE_ENV: production
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
+      NEXT_PUBLIC_CLARITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
+      GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+
+    steps:
+      - name: Validate requested revision
+        shell: bash
+        env:
+          DEPLOY_REF: ${{ inputs.ref }}
+        run: |
+          [[ "$DEPLOY_REF" =~ ^[0-9a-fA-F]{40}$ ]] || { echo "Provide an exact 40-character commit SHA."; exit 1; }
+
+      - name: Require a successful staging deployment of this revision
+        shell: bash
+        env:
+          DEPLOY_REF: ${{ inputs.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-staging.yml/runs?head_sha=${DEPLOY_REF,,}&branch=main&event=push&status=success" --jq .total_count)
+          [[ "$count" -gt 0 ]] || { echo "This commit has no successful staging deployment."; exit 1; }
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Validate static export
+        shell: bash
+        run: |
+          test -f out/index.html
+          test -d out/_next
+
+      - name: Install FTPS client
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes lftp
+
+      - name: Validate FTPS configuration
+        shell: bash
+        env:
+          FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}
+          FTP_PORT: ${{ secrets.CPANEL_FTP_PORT }}
+          FTP_USERNAME: ${{ secrets.CPANEL_PROD_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.CPANEL_PROD_FTP_PASSWORD }}
+        run: |
+          test -n "$FTP_HOST"
+          test -n "$FTP_PORT"
+          test -n "$FTP_USERNAME"
+          test -n "$FTP_PASSWORD"
+
+      - name: Back up the production files that will be replaced
+        shell: bash
+        env:
+          FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}
+          FTP_PORT: ${{ secrets.CPANEL_FTP_PORT }}
+          FTP_USERNAME: ${{ secrets.CPANEL_PROD_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.CPANEL_PROD_FTP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import ftplib, io, os, pathlib, re, ssl, subprocess
+          ftp = ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=30)
+          ftp.connect(os.environ["FTP_HOST"], int(os.environ["FTP_PORT"]))
+          ftp.login(os.environ["FTP_USERNAME"], os.environ["FTP_PASSWORD"])
+          ftp.prot_p()
+          buf = io.BytesIO()
+          ftp.retrbinary("RETR /index.html", buf.write)
+          live = subprocess.check_output(["curl", "-fsSL", "--max-time", "20", "https://wiseoffice.biz/"])
+          def assets(data): return set(re.findall(rb'/_next/static/[^"\s<>]+?\.(?:js|css)', data))
+          assert assets(live) and assets(live) == assets(buf.getvalue()), "Production document root mismatch"
+          backup = pathlib.Path("previous-export")
+          backup.mkdir()
+          for item in pathlib.Path("out").rglob("*"):
+              if not item.is_file():
+                  continue
+              rel = item.relative_to("out")
+              target = backup / rel
+              target.parent.mkdir(parents=True, exist_ok=True)
+              try:
+                  with target.open("wb") as f:
+                      ftp.retrbinary("RETR /" + rel.as_posix(), f.write)
+              except ftplib.error_perm as e:
+                  target.unlink(missing_ok=True)
+                  if not str(e).startswith("550"):
+                      raise
+          ftp.quit()
+          PY
+
+      - name: Save the backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-before-${{ github.run_id }}
+          path: previous-export/
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Deploy static export to production over FTPS
+        shell: bash
+        env:
+          FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}
+          FTP_PORT: ${{ secrets.CPANEL_FTP_PORT }}
+          FTP_USERNAME: ${{ secrets.CPANEL_PROD_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.CPANEL_PROD_FTP_PASSWORD }}
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -p "$FTP_PORT" "$FTP_HOST" <<'LFTP'
+          set cmd:fail-exit yes
+          set net:timeout 20
+          set net:max-retries 1
+          set ftp:passive-mode yes
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set ssl:verify-certificate yes
+          mirror --reverse --verbose --ignore-time --parallel=4 --no-perms out/ /
+          bye
+          LFTP
+
+      - name: Verify public production pages
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          def assets(data): return set(re.findall(rb'/_next/static/[^"\s<>]+?\.(?:js|css)', data))
+          for route in ("", "en/", "produto/", "precos/", "faq/", "contato/", "insights/", "en/insights/"):
+              local = open("out/" + route + "index.html", "rb").read()
+              url = "https://wiseoffice.biz/" + route + "?release=" + os.environ["GITHUB_RUN_ID"]
+              remote = subprocess.check_output(["curl", "-fsSL", "--retry", "3", "--max-time", "20", url])
+              assert assets(local) and assets(local) == assets(remote), "Public page differs: /" + route
+          PY
+
+      - name: Record deployed revision
+        shell: bash
+        run: |
+          echo "### Production deployment" >> "$GITHUB_STEP_SUMMARY"
+          echo "Deployed commit: \`$(git rev-parse HEAD)\`" >> "$GITHUB_STEP_SUMMARY"
